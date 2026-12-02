@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\TicketRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: TicketRepository::class)]
 class Ticket
@@ -14,26 +15,44 @@ class Ticket
     #[ORM\Column]
     private ?int $id = null;
 
+    // Adresse e-mail du client : obligatoire et au bon format
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'L\'adresse e-mail est obligatoire.')]
+    #[Assert\Email(message: 'L\'adresse e-mail n\'est pas valide.')]
+    #[Assert\Length(max: 255, maxMessage: 'L\'adresse e-mail ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $auteur = null;
 
+    // Remplie automatiquement par le contrôleur : pas de contrainte ici
     #[ORM\Column]
     private ?\DateTimeImmutable $dateOuverture = null;
 
+    // Reste vide tant que le ticket n'est pas fermé
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $dateCloture = null;
 
+    // Description : obligatoire, de 20 à 250 caractères
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(message: 'La description est obligatoire.')]
+    #[Assert\Length(
+        min: 20,
+        max: 250,
+        minMessage: 'La description doit contenir au moins {{ limit }} caractères.',
+        maxMessage: 'La description ne peut pas dépasser {{ limit }} caractères.'
+    )]
     private ?string $description = null;
 
+    // Le client doit choisir une catégorie
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotNull(message: 'Veuillez choisir une catégorie.')]
     private ?Categorie $categorie = null;
 
+    // Remplie automatiquement ("Nouveau") : pas de contrainte ici
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false)]
     private ?Etat $etat = null;
 
+    // Facultatif : un ticket n'a pas de responsable à sa création
     #[ORM\ManyToOne]
     private ?Responsable $responsable = null;
 
