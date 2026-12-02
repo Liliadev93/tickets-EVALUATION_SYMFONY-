@@ -6,11 +6,16 @@ use App\Entity\Categorie;
 use App\Entity\Etat;
 use App\Entity\Responsable;
 use App\Entity\Ticket;
+use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class AppFixtures extends Fixture
 {
+    // Pour crypter les mots de passe
+    public function __construct(private UserPasswordHasherInterface $passwordHasher) {}
+
     public function load(ObjectManager $manager): void
     {
         //Catégories 
@@ -76,6 +81,23 @@ class AppFixtures extends Fixture
         $ticket3->setEtat($this->getReference('etat_Fermé', Etat::class));
         $ticket3->setResponsable($this->getReference('responsable_1', Responsable::class));
         $manager->persist($ticket3);
+
+        // Utilisateurs 
+
+        // Admin: peut tout gérer
+        $admin = new User();
+        $admin->setEmail('admin@tickets.fr');
+        $admin->setRoles(['ROLE_ADMIN']);
+        // Le mot de passe est crypté avant d'être enregistré
+        $admin->setPassword($this->passwordHasher->hashPassword($admin, 'Admin123!'));
+        $manager->persist($admin);
+
+        // Staff : peut seulement voir les tickets et changer leur état
+        $staff = new User();
+        $staff->setEmail('staff@tickets.fr');
+        $staff->setRoles(['ROLE_STAFF']);
+        $staff->setPassword($this->passwordHasher->hashPassword($staff, 'Staff123!'));
+        $manager->persist($staff);
 
         // tout est envoyé en base d'un coup
         $manager->flush();
