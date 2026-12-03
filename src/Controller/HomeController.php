@@ -22,21 +22,30 @@ class HomeController extends AbstractController
 
         $ticket = new Ticket();
 
-        // Si quelqu'un est connecté, son e-mail devient l'auteur du ticket
+        // Si quelqu'un est connecté, son email devient l'auteur du ticket
         if ($user) {
             $ticket->setAuteur($user->getUserIdentifier());
         }
 
-        // On affiche le champ e-mail seulement si personne n'est connecté
+        // Cchamp email visible seulement si personne n'est connecté
         $form = $this->createForm(TicketClientType::class, $ticket, [
             'avec_email' => $user === null,
         ]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            // L'état "Nouveau" doit exister (l'admin pourrait l'avoir supprimé ou renommé)
+            $etatNouveau = $etatRepository->findOneBy(['nom' => 'Nouveau']);
+
+            if ($etatNouveau === null) {
+                $this->addFlash('danger', 'Votre ticket n\'a pas pu être enregistré : l\'état "Nouveau" est introuvable.');
+
+                return $this->redirectToRoute('app_home');
+            }
+
             // Champs remplis automatiquement : date du jour et état "Nouveau"
             $ticket->setDateOuverture(new \DateTimeImmutable());
-            $ticket->setEtat($etatRepository->findOneBy(['nom' => 'Nouveau']));
+            $ticket->setEtat($etatNouveau);
 
             $entityManager->persist($ticket);
             $entityManager->flush();

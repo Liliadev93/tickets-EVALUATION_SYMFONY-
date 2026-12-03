@@ -65,7 +65,7 @@ class AppFixtures extends Fixture
         $ticket2 = new Ticket();
         $ticket2->setAuteur('client2@exemple.fr');
         $ticket2->setDateOuverture(new \DateTimeImmutable('-3 days'));
-        $ticket2->setDescription('Le formulaire de contact ne envoie plus de mail.');
+        $ticket2->setDescription('Le formulaire de contact n\'envoie plus de mail.');
         $ticket2->setCategorie($this->getReference('categorie_Panne', Categorie::class));
         $ticket2->setEtat($this->getReference('etat_Ouvert', Etat::class));
         $ticket2->setResponsable($this->getReference('responsable_0', Responsable::class));
