@@ -1,4 +1,7 @@
-{{ form_start(form) }}
+{# djlint:off H005,T001,T002 #}
+{{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
     {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Save') }}</button>
+
+    <button type="submit" class="btn btn-primary">{{ button_label|default('Enregistrer') }}</button>
+    <a href="{{ path('app_admin_etat_index') }}" class="btn btn-outline-secondary">Annuler</a>
 {{ form_end(form) }}

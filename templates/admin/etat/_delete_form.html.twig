@@ -1,4 +1,5 @@
-<form method="post" action="{{ path('app_admin_etat_delete', {'id': etat.id}) }}" onsubmit="return confirm('Are you sure you want to delete this item?');">
+{# djlint:off H005,T001,T002 #}
+<form method="post" action="{{ path('app_admin_etat_delete', {'id': etat.id}) }}" onsubmit="return confirm('Voulez-vous vraiment supprimer cet état ?');">
     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ etat.id) }}">
-    <button class="btn">Delete</button>
+    <button type="submit" class="btn btn-danger">Supprimer l'état</button>
 </form>

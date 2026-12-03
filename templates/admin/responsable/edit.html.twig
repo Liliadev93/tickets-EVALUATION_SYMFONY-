@@ -1,13 +1,15 @@
+{# djlint:off H005,T001,T002 #}
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Responsable{% endblock %}
+{% block title %}Modifier le responsable{% endblock %}
 
 {% block body %}
-    <h1>Edit Responsable</h1>
+    <h1 class="h3 mb-3">Modifier le responsable n°{{ responsable.id }}</h1>
 
-    {{ include('admin/responsable/_form.html.twig', {'button_label': 'Update'}) }}
+    {{ include('admin/responsable/_form.html.twig', {'button_label': 'Enregistrer'}) }}
 
-    <a href="{{ path('app_admin_responsable_index') }}">back to list</a>
+    <hr>
 
+    {# Le bouton de suppression est un formulaire à part, hors du formulaire de modification #}
     {{ include('admin/responsable/_delete_form.html.twig') }}
 {% endblock %}

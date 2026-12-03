@@ -1,4 +1,6 @@
-<form method="post" action="{{ path('app_admin_ticket_delete', {'id': ticket.id}) }}" onsubmit="return confirm('Are you sure you want to delete this item?');">
+{# djlint:off H005,T001,T002 #}
+{# Une confirmation est demandée avant de supprimer #}
+<form method="post" action="{{ path('app_admin_ticket_delete', {'id': ticket.id}) }}" onsubmit="return confirm('Voulez-vous vraiment supprimer ce ticket ?');">
     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ ticket.id) }}">
-    <button class="btn">Delete</button>
+    <button type="submit" class="btn btn-danger">Supprimer le ticket</button>
 </form>

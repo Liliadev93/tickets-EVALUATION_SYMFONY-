@@ -1,11 +1,10 @@
+{# djlint:off H005,T001,T002 #}
 {% extends 'base.html.twig' %}
 
-{% block title %}New Etat{% endblock %}
+{% block title %}Nouvel état{% endblock %}
 
 {% block body %}
-    <h1>Create new Etat</h1>
+    <h1 class="h3 mb-3">Créer un état</h1>
 
-    {{ include('admin/etat/_form.html.twig') }}
-
-    <a href="{{ path('app_admin_etat_index') }}">back to list</a>
+    {{ include('admin/etat/_form.html.twig', {'button_label': 'Créer'}) }}
 {% endblock %}

@@ -1,11 +1,10 @@
+{# djlint:off H005,T001,T002 #}
 {% extends 'base.html.twig' %}
 
-{% block title %}New Categorie{% endblock %}
+{% block title %}Nouvelle catégorie{% endblock %}
 
 {% block body %}
-    <h1>Create new Categorie</h1>
+    <h1 class="h3 mb-3">Créer une catégorie</h1>
 
-    {{ include('admin/categorie/_form.html.twig') }}
-
-    <a href="{{ path('app_admin_categorie_index') }}">back to list</a>
+    {{ include('admin/categorie/_form.html.twig', {'button_label': 'Créer'}) }}
 {% endblock %}

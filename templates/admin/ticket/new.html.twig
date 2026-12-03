@@ -1,11 +1,10 @@
+{# djlint:off H005,T001,T002 #}
 {% extends 'base.html.twig' %}
 
-{% block title %}New Ticket{% endblock %}
+{% block title %}Nouveau ticket{% endblock %}
 
 {% block body %}
-    <h1>Create new Ticket</h1>
+    <h1 class="h3 mb-3">Créer un ticket</h1>
 
-    {{ include('admin/ticket/_form.html.twig') }}
-
-    <a href="{{ path('app_admin_ticket_index') }}">back to list</a>
+    {{ include('admin/ticket/_form.html.twig', {'button_label': 'Créer'}) }}
 {% endblock %}

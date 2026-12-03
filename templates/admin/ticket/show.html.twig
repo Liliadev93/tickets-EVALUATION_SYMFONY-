@@ -1,38 +1,44 @@
+{# djlint:off H005,T001,T002 #}
 {% extends 'base.html.twig' %}
 
-{% block title %}Ticket{% endblock %}
+{% block title %}Ticket n°{{ ticket.id }}{% endblock %}
 
 {% block body %}
-    <h1>Ticket</h1>
+    <h1 class="h3 mb-3">Ticket n°{{ ticket.id }}</h1>
 
-    <table class="table">
+    <table class="table table-bordered">
         <tbody>
             <tr>
-                <th>Id</th>
-                <td>{{ ticket.id }}</td>
-            </tr>
-            <tr>
-                <th>Auteur</th>
+                <th class="w-25">Auteur</th>
                 <td>{{ ticket.auteur }}</td>
             </tr>
             <tr>
-                <th>DateOuverture</th>
-                <td>{{ ticket.dateOuverture ? ticket.dateOuverture|date('Y-m-d H:i:s') : '' }}</td>
+                <th>Catégorie</th>
+                <td>{{ ticket.categorie.nom }}</td>
             </tr>
             <tr>
-                <th>DateCloture</th>
-                <td>{{ ticket.dateCloture ? ticket.dateCloture|date('Y-m-d H:i:s') : '' }}</td>
+                <th>État</th>
+                <td><span class="badge text-bg-secondary">{{ ticket.etat.nom }}</span></td>
+            </tr>
+            <tr>
+                <th>Responsable</th>
+                <td>{{ ticket.responsable ? ticket.responsable.nom : 'Non assigné' }}</td>
+            </tr>
+            <tr>
+                <th>Date d'ouverture</th>
+                <td>{{ ticket.dateOuverture ? ticket.dateOuverture|date('d/m/Y H:i') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Date de clôture</th>
+                <td>{{ ticket.dateCloture ? ticket.dateCloture|date('d/m/Y H:i') : '—' }}</td>
             </tr>
             <tr>
                 <th>Description</th>
-                <td>{{ ticket.description }}</td>
+                <td>{{ ticket.description|nl2br }}</td>
             </tr>
         </tbody>
     </table>
 
-    <a href="{{ path('app_admin_ticket_index') }}">back to list</a>
-
-    <a href="{{ path('app_admin_ticket_edit', {'id': ticket.id}) }}">edit</a>
-
-    {{ include('admin/ticket/_delete_form.html.twig') }}
+    <a href="{{ path('app_admin_ticket_index') }}" class="btn btn-outline-secondary">Retour à la liste</a>
+    <a href="{{ path('app_admin_ticket_edit', {'id': ticket.id}) }}" class="btn btn-primary">Modifier</a>
 {% endblock %}

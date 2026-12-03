@@ -1,13 +1,15 @@
+{# djlint:off H005,T001,T002 #}
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Etat{% endblock %}
+{% block title %}Modifier l'état{% endblock %}
 
 {% block body %}
-    <h1>Edit Etat</h1>
+    <h1 class="h3 mb-3">Modifier l'état n°{{ etat.id }}</h1>
 
-    {{ include('admin/etat/_form.html.twig', {'button_label': 'Update'}) }}
+    {{ include('admin/etat/_form.html.twig', {'button_label': 'Enregistrer'}) }}
 
-    <a href="{{ path('app_admin_etat_index') }}">back to list</a>
+    <hr>
 
+    {# Le bouton de suppression est un formulaire à part, hors du formulaire de modification #}
     {{ include('admin/etat/_delete_form.html.twig') }}
 {% endblock %}

@@ -1,16 +1,20 @@
+{# djlint:off H005,T001,T002 #}
 {% extends 'base.html.twig' %}
 
-{% block title %}Responsable index{% endblock %}
+{% block title %}Liste des responsables{% endblock %}
 
 {% block body %}
-    <h1>Responsable index</h1>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Liste des responsables</h1>
+        <a href="{{ path('app_admin_responsable_new') }}" class="btn btn-primary">Créer un responsable</a>
+    </div>
 
-    <table class="table">
-        <thead>
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
             <tr>
-                <th>Id</th>
+                <th>N°</th>
                 <th>Nom</th>
-                <th>actions</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -19,17 +23,15 @@
                 <td>{{ responsable.id }}</td>
                 <td>{{ responsable.nom }}</td>
                 <td>
-                    <a href="{{ path('app_admin_responsable_show', {'id': responsable.id}) }}">show</a>
-                    <a href="{{ path('app_admin_responsable_edit', {'id': responsable.id}) }}">edit</a>
+                    <a href="{{ path('app_admin_responsable_show', {'id': responsable.id}) }}" class="btn btn-sm btn-outline-primary">Voir</a>
+                    <a href="{{ path('app_admin_responsable_edit', {'id': responsable.id}) }}" class="btn btn-sm btn-outline-secondary">Modifier</a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="3">no records found</td>
+                <td colspan="3" class="text-center">Aucun responsable trouvé</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
-
-    <a href="{{ path('app_admin_responsable_new') }}">Create new</a>
 {% endblock %}

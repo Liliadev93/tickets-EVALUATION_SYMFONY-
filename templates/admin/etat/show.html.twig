@@ -1,26 +1,20 @@
+{# djlint:off H005,T001,T002 #}
 {% extends 'base.html.twig' %}
 
-{% block title %}Etat{% endblock %}
+{% block title %}État n°{{ etat.id }}{% endblock %}
 
 {% block body %}
-    <h1>Etat</h1>
+    <h1 class="h3 mb-3">État n°{{ etat.id }}</h1>
 
-    <table class="table">
+    <table class="table table-bordered">
         <tbody>
             <tr>
-                <th>Id</th>
-                <td>{{ etat.id }}</td>
-            </tr>
-            <tr>
-                <th>Nom</th>
+                <th class="w-25">Nom</th>
                 <td>{{ etat.nom }}</td>
             </tr>
         </tbody>
     </table>
 
-    <a href="{{ path('app_admin_etat_index') }}">back to list</a>
-
-    <a href="{{ path('app_admin_etat_edit', {'id': etat.id}) }}">edit</a>
-
-    {{ include('admin/etat/_delete_form.html.twig') }}
+    <a href="{{ path('app_admin_etat_index') }}" class="btn btn-outline-secondary">Retour à la liste</a>
+    <a href="{{ path('app_admin_etat_edit', {'id': etat.id}) }}" class="btn btn-primary">Modifier</a>
 {% endblock %}
