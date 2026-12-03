@@ -17,8 +17,20 @@ class HomeController extends AbstractController
     #[Route('/', name: 'app_home')]
     public function index(Request $request, EntityManagerInterface $entityManager, EtatRepository $etatRepository): Response
     {
+        // Utilisateur connecté (vide si personne n'est connecté)
+        $user = $this->getUser();
+
         $ticket = new Ticket();
-        $form = $this->createForm(TicketClientType::class, $ticket);
+
+        // Si quelqu'un est connecté, son e-mail devient l'auteur du ticket
+        if ($user) {
+            $ticket->setAuteur($user->getUserIdentifier());
+        }
+
+        // On affiche le champ e-mail seulement si personne n'est connecté
+        $form = $this->createForm(TicketClientType::class, $ticket, [
+            'avec_email' => $user === null,
+        ]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {

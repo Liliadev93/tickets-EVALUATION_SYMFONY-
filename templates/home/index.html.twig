@@ -26,7 +26,10 @@
     {% endfor %}
 
     {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
-        {{ form_row(form.auteur) }}
+        {# Le champ e-mail n'existe que si personne n'est connecté #}
+        {% if form.auteur is defined %}
+            {{ form_row(form.auteur) }}
+        {% endif %}
         {{ form_row(form.categorie) }}
         {{ form_row(form.description) }}
 
