@@ -4,26 +4,7 @@
 {% block title %}Déclarer un ticket{% endblock %}
 
 {% block body %}
-<div class="container mt-4">
-
-    {# En haut à droite : infos de connexion ou bouton de connexion #}
-    <div class="d-flex justify-content-end align-items-center mb-3">
-        {% if app.user %}
-            {# Quelqu'un est connecté #}
-            <span class="me-3">Vous êtes connecté en tant que <strong>{{ app.user.userIdentifier }}</strong></span>
-            <a href="{{ path('app_logout') }}" class="btn btn-outline-secondary">Se déconnecter</a>
-        {% else %}
-            {# Personne n'est connecté #}
-            <a href="{{ path('app_login') }}" class="btn btn-outline-primary">Connexion</a>
-        {% endif %}
-    </div>
-
     <h1>Déclarer un ticket</h1>
-
-    {# Message affiché après l'envoi d'un ticket #}
-    {% for message in app.flashes('success') %}
-        <div class="alert alert-success">{{ message }}</div>
-    {% endfor %}
 
     {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
         {# Le champ e-mail n'existe que si personne n'est connecté #}
@@ -35,6 +16,4 @@
 
         <button type="submit" class="btn btn-primary w-100 mt-3">Envoyer le ticket</button>
     {{ form_end(form) }}
-
-</div>
 {% endblock %}
