@@ -33,8 +33,8 @@
                         <a class="nav-link" href="{{ path('app_home') }}">Déclarer un ticket</a>
                     </li>
 
-                    {# Liens visibles seulement pour l'admin #}
                     {% if is_granted('ROLE_ADMIN') %}
+                        {# Liens de l'admin #}
                         <li class="nav-item">
                             <a class="nav-link" href="{{ path('app_admin_ticket_index') }}">Tickets</a>
                         </li>
@@ -46,6 +46,11 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="{{ path('app_admin_responsable_index') }}">Responsables</a>
+                        </li>
+                    {% elseif is_granted('ROLE_STAFF') %}
+                        {# Lien du staff #}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_staff_ticket_index') }}">Tickets</a>
                         </li>
                     {% endif %}
                 </ul>

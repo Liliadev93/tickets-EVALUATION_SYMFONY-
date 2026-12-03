@@ -1,0 +1,41 @@
+{# djlint:off H005,T001,T002 #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des tickets{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-3">Liste des tickets</h1>
+
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>N°</th>
+                <th>Auteur</th>
+                <th>Catégorie</th>
+                <th>État</th>
+                <th>Responsable</th>
+                <th>Ouvert le</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for ticket in tickets %}
+            <tr>
+                <td>{{ ticket.id }}</td>
+                <td>{{ ticket.auteur }}</td>
+                <td>{{ ticket.categorie.nom }}</td>
+                <td><span class="badge text-bg-secondary">{{ ticket.etat.nom }}</span></td>
+                <td>{{ ticket.responsable ? ticket.responsable.nom : 'Non assigné' }}</td>
+                <td>{{ ticket.dateOuverture ? ticket.dateOuverture|date('d/m/Y H:i') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_staff_ticket_show', {'id': ticket.id}) }}" class="btn btn-sm btn-outline-primary">Voir</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7" class="text-center">Aucun ticket trouvé</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
