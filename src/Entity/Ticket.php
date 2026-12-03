@@ -15,11 +15,11 @@ class Ticket
     #[ORM\Column]
     private ?int $id = null;
 
-    // Adresse e-mail du client : obligatoire et au bon format
+    // Adresse email du client : obligatoire et au bon format
     #[ORM\Column(length: 255)]
-    #[Assert\NotBlank(message: 'L\'adresse e-mail est obligatoire.')]
-    #[Assert\Email(message: 'L\'adresse e-mail n\'est pas valide.')]
-    #[Assert\Length(max: 255, maxMessage: 'L\'adresse e-mail ne peut pas dépasser {{ limit }} caractères.')]
+    #[Assert\NotBlank(message: 'L\'adresse email est obligatoire.')]
+    #[Assert\Email(message: 'L\'adresse email n\'est pas valide.')]
+    #[Assert\Length(max: 255, maxMessage: 'L\'adresse email ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $auteur = null;
 
     // Remplie automatiquement par le contrôleur : pas de contrainte ici
@@ -47,12 +47,12 @@ class Ticket
     #[Assert\NotNull(message: 'Veuillez choisir une catégorie.')]
     private ?Categorie $categorie = null;
 
-    // Remplie automatiquement ("Nouveau") : pas de contrainte ici
+    // Remplie automatiquement ("Nouveau"): pas de contraintes
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false)]
     private ?Etat $etat = null;
 
-    // Facultatif : un ticket n'a pas de responsable à sa création
+    // un ticket n'a pas de responsable à sa création
     #[ORM\ManyToOne]
     private ?Responsable $responsable = null;
 

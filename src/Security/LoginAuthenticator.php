@@ -25,12 +25,12 @@ class LoginAuthenticator extends AbstractLoginFormAuthenticator
 
     public function __construct(private UrlGeneratorInterface $urlGenerator) {}
 
-    // Vérifie l'e-mail, le mot de passe et le jeton de sécurité du formulaire
+    // Vérifie l'email, le mot de passe et le jeton de sécurité du formulaire
     public function authenticate(Request $request): Passport
     {
         $email = $request->getPayload()->getString('email');
 
-        // On garde l'e-mail pour le réafficher si la connexion échoue
+        // On garde l'email pour le réafficher si la connexion échoue
         $request->getSession()->set(SecurityRequestAttributes::LAST_USERNAME, $email);
 
         return new Passport(

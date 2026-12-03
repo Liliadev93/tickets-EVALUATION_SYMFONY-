@@ -1,13 +1,13 @@
 # Gestion des tickets
 
-Application Symfony 7.4 de suivi de tickets pour une agence : les clients déclarent un ticket depuis la page d'accueil, le staff les consulte et change leur état, l'administrateur gère toutes les données.
+Application Symfony 7.4 pour suivre les tickets d'une agence. Les clients déclarent un ticket sur la page d'accueil, le staff les regarde et change leur état, et l'admin gère tout le reste.
 
-## Fonctionnalités
+## Ce que fait l'application
 
-- **Page d'accueil publique** : formulaire de déclaration d'un ticket (e-mail, catégorie, description de 20 à 250 caractères) et bouton de connexion.
-- **Staff** : liste des tickets, consultation, changement d'état (la date de clôture se remplit à la fermeture).
-- **Administrateur** : création, modification et suppression des tickets, catégories, états et responsables.
-- Validation des données côté serveur, messages de confirmation, menu adapté au rôle.
+- **Page d'accueil** : un formulaire pour déclarer un ticket (email, catégorie, description de 20 à 250 caractères) et un bouton pour se connecter.
+- **Staff** : voir la liste des tickets, ouvrir un ticket et changer son état. La date de clôture se met toute seule quand le ticket est fermé.
+- **Admin** : créer, modifier et supprimer les tickets, les catégories, les états et les responsables.
+- Les données sont vérifiées côté serveur, des messages confirment chaque action et le menu change selon le rôle.
 
 ## Installation
 
@@ -17,7 +17,7 @@ Application Symfony 7.4 de suivi de tickets pour une agence : les clients décla
 composer install
 ```
 
-2. Créer un fichier `.env.local` à la racine avec l'accès à la base de données :
+2. Créer un fichier `.env.local` à la racine du projet avec l'accès à la base de données :
 
 ```
 DATABASE_URL="mysql://root:@127.0.0.1:3306/tickets?serverVersion=10.4.32-MariaDB&charset=utf8mb4"
@@ -30,7 +30,7 @@ symfony console doctrine:database:create
 symfony console doctrine:migrations:migrate
 ```
 
-4. Charger les données de test (catégories, états, responsables, tickets, utilisateurs) :
+4. Charger les données de test (catégories, états, responsables, tickets et utilisateurs) :
 
 ```
 symfony console doctrine:fixtures:load
@@ -42,15 +42,15 @@ symfony console doctrine:fixtures:load
 symfony serve
 ```
 
-L'application est disponible sur http://127.0.0.1:8000
+Le site est ensuite sur http://127.0.0.1:8000
 
 ## Comptes de test
 
-| Rôle           | E-mail           | Mot de passe |
+| Rôle           | Email            | Mot de passe |
 | -------------- | ---------------- | ------------ |
 | Administrateur | admin@tickets.fr | Admin123!    |
 | Staff          | staff@tickets.fr | Staff123!    |
 
-## Technologies
+## Outils utilisés
 
-Symfony 7.4, Doctrine ORM, Twig, Bootstrap 5, MySQL.
+Symfony 7.4, Doctrine, Twig, Bootstrap 5 et MySQL.

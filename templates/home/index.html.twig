@@ -7,7 +7,7 @@
     <h1>Déclarer un ticket</h1>
 
     {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
-        {# Le champ e-mail n'existe que si personne n'est connecté #}
+        {# Le champ email n'existe que si personne n'est connecté #}
         {% if form.auteur is defined %}
             {{ form_row(form.auteur) }}
         {% endif %}

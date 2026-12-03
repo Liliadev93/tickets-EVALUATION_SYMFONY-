@@ -22,7 +22,7 @@ class TicketType extends AbstractType
     {
         $builder
             ->add('auteur', EmailType::class, [
-                'label' => 'Auteur (e-mail)',
+                'label' => 'Auteur (email)',
             ])
             ->add('dateOuverture', DateTimeType::class, [
                 'label' => 'Date d\'ouverture',

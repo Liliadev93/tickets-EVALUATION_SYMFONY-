@@ -11,15 +11,15 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-// Formulaire du client : e-mail (si personne n'est connecté), description et catégorie
+// Formulaire du client : email (si personne n'est connecté), description et catégorie
 class TicketClientType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        // Le champ e-mail n'est ajouté que si l'option "avec_email" est vraie
+        // Le champ email n'est ajouté que si l'option "avec_email" est vraie
         if ($options['avec_email']) {
             $builder->add('auteur', EmailType::class, [
-                'label' => 'Votre adresse e-mail',
+                'label' => 'Votre adresse email',
                 'attr' => ['class' => 'form-control'],
             ]);
         }

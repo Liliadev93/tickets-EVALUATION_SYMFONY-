@@ -4,7 +4,7 @@
 {% block title %}Connexion{% endblock %}
 
 {% block body %}
-    {# On centre le formulaire et on limite sa largeur #}
+    
     <div class="row justify-content-center">
         <div class="col-md-6 col-lg-5">
 
@@ -12,7 +12,7 @@
 
             <form method="post">
 
-                {# Message d'erreur si l'e-mail ou le mot de passe est faux #}
+                {# Message d'erreur si l'email ou le mot de passe est faux #}
                 {% if error %}
                     <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
                 {% endif %}
@@ -27,7 +27,7 @@
                     <input type="password" name="password" id="password" class="form-control" autocomplete="current-password" required>
                 </div>
 
-                {# Jeton de sécurité obligatoire, ne pas supprimer #}
+                {# Jeton de sécurité obligatoire #}
                 <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
 
                 <div class="form-check mb-3">

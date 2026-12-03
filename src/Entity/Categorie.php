@@ -14,7 +14,7 @@ class Categorie
     #[ORM\Column]
     private ?int $id = null;
 
-    // Le nom est obligatoire et limite a 255 caracteres (taille de la colonne)
+    // Nom obligatoire et limite a 255 caracteres 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Le nom est obligatoire.')]
     #[Assert\Length(max: 255, maxMessage: 'Le nom ne peut pas dépasser {{ limit }} caractères.')]

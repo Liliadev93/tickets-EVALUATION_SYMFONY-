@@ -10,7 +10,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\NotNull;
 
-// Formulaire du staff : il ne peut changer que l'état du ticket
+// Formulaire du staff: il ne peut changer que l'état du ticket
 class TicketEtatType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
