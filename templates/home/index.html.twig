@@ -1,22 +1,30 @@
 {# djlint:off H005,T001,T002 #}
 {% extends 'base.html.twig' %}
 
-{% block title %}Accueil - Tickets{% endblock %}
+{% block title %}Déclarer un ticket{% endblock %}
 
 {% block body %}
-    <div class="container mt-4">
-        <h1>Déclarer un ticket</h1>
+<div class="container mt-4">
 
-        {# Messages de confirmation (addFlash du contrôleur) #}
-        {% for message in app.flashes('success') %}
-            <div class="alert alert-success">{{ message }}</div>
-        {% endfor %}
-
-        {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
-            {{ form_row(form.auteur) }}
-            {{ form_row(form.categorie) }}
-            {{ form_row(form.description) }}
-            <button type="submit" class="btn btn-primary w-100 mt-3">Envoyer le ticket</button>
-        {{ form_end(form) }}
+    {# Bouton de connexion en haut à droite #}
+    <div class="d-flex justify-content-end mb-3">
+        <a href="{{ path('app_login') }}" class="btn btn-outline-primary">Connexion</a>
     </div>
+
+    <h1>Déclarer un ticket</h1>
+
+    {# Message affiché après l'envoi d'un ticket #}
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+
+    {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+        {{ form_row(form.auteur) }}
+        {{ form_row(form.categorie) }}
+        {{ form_row(form.description) }}
+
+        <button type="submit" class="btn btn-primary w-100 mt-3">Envoyer le ticket</button>
+    {{ form_end(form) }}
+
+</div>
 {% endblock %}
