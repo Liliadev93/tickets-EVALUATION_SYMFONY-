@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Responsable{% endblock %}
+
+{% block body %}
+    <h1>Create new Responsable</h1>
+
+    {{ include('admin/responsable/_form.html.twig') }}
+
+    <a href="{{ path('app_admin_responsable_index') }}">back to list</a>
+{% endblock %}
