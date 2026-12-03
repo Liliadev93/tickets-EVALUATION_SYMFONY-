@@ -25,12 +25,12 @@ class LoginAuthenticator extends AbstractLoginFormAuthenticator
 
     public function __construct(private UrlGeneratorInterface $urlGenerator) {}
 
-    // Vérifie l'email, le mot de passe et le jeton de sécurité du formulaire
+    // Vérifie l'e-mail, le mot de passe et le jeton de sécurité du formulaire
     public function authenticate(Request $request): Passport
     {
         $email = $request->getPayload()->getString('email');
 
-        // On garde l'email pour le réafficher si la connexion échoue
+        // On garde l'e-mail pour le réafficher si la connexion échoue
         $request->getSession()->set(SecurityRequestAttributes::LAST_USERNAME, $email);
 
         return new Passport(
@@ -43,7 +43,7 @@ class LoginAuthenticator extends AbstractLoginFormAuthenticator
         );
     }
 
-    // quand la connexion réussit
+    // Que faire quand la connexion réussit
     public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): ?Response
     {
         // Si l'utilisateur voulait aller sur une page protégée, on l'y renvoie
@@ -51,7 +51,20 @@ class LoginAuthenticator extends AbstractLoginFormAuthenticator
             return new RedirectResponse($targetPath);
         }
 
-        // Sinon, on l'envoie sur l'accueil 
+        // Sinon, la destination dépend du rôle
+        $roles = $token->getRoleNames();
+
+        if (in_array('ROLE_ADMIN', $roles)) {
+            // Admin : liste des tickets du back office
+            return new RedirectResponse($this->urlGenerator->generate('app_admin_ticket_index'));
+        }
+
+        if (in_array('ROLE_STAFF', $roles)) {
+            // Staff : sa liste de tickets
+            return new RedirectResponse($this->urlGenerator->generate('app_staff_ticket_index'));
+        }
+
+        // Autres cas : accueil
         return new RedirectResponse($this->urlGenerator->generate('app_home'));
     }
 
